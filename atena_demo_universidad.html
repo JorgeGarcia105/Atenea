@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATENEA · Orientación académica</title>
+<style>
+:root{--bg:#071326;--bg2:#0d2347;--ink:#e9effb;--muted:#9fb1cf;--gold:#fbbf24;--blue:#3b82f6;--blue2:#1d4ed8;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--green:#34d399;--red:#f87171;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;gap:18px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:14px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--gold),#f59e0b);color:#1e3a8a;display:grid;place-items:center;font:800 15px var(--serif);letter-spacing:0}
+.nav nav{margin-left:auto;display:flex;gap:22px;color:var(--muted);font-size:14px}.nav nav a:hover{color:#fff}
+.chip{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:var(--muted);display:flex;gap:7px;align-items:center}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.hero{position:relative;background:radial-gradient(900px 480px at 78% 30%,rgba(59,130,246,.28),transparent 62%),radial-gradient(600px 400px at 8% 0,rgba(251,191,36,.10),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.22;mask-image:radial-gradient(ellipse at 70% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000,transparent 70%)}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:46px 0 84px}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+h1{font:400 clamp(34px,5vw,56px)/1.08 var(--serif);margin:0 0 18px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.lead{color:var(--muted);font-size:17px;max-width:520px;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{border:0;border-radius:13px;padding:14px 24px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s}
+.btn.primary{background:var(--gold);color:#1e3a8a;box-shadow:0 10px 26px rgba(251,191,36,.28)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(251,191,36,.38)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--card)}
+.try{display:flex;flex-wrap:wrap;gap:8px}
+.try span{width:100%;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.sug{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;transition:border-color .15s,background .15s}
+.sug:hover{border-color:var(--gold);background:rgba(251,191,36,.08)}
+.stage{position:relative;display:grid;place-items:center;min-height:380px}
+.mascot{position:relative;width:min(330px,80vw);aspect-ratio:1;cursor:pointer;border:0;background:none;padding:0;animation:float 5s ease-in-out infinite}
+.mascot::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.45),transparent 65%);filter:blur(10px)}
+.mascot svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 22px 30px rgba(2,6,23,.55))}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
+.pupils{transform:translate(var(--px,0px),var(--py,0px));transition:transform .18s ease-out}
+.thinking .pupils{transform:translate(0,-6px)}
+.thinking::before{animation:pulse 1.1s ease-in-out infinite}
+.orb{position:absolute;background:rgba(10,24,48,.82);border:1px solid var(--line);backdrop-filter:blur(6px);border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;display:flex;gap:8px;align-items:center;animation:float 6s ease-in-out infinite}
+.orb b{color:var(--gold)}.orb.a{top:8%;left:2%}.orb.b{bottom:10%;right:0;animation-delay:-2.5s}.orb.c{bottom:26%;left:-2%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes pulse{50%{opacity:.35}}
+section.block{padding:70px 0 10px}
+h2{font:400 clamp(26px,3.4vw,36px)/1.15 var(--serif);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 30px;max-width:560px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(251,191,36,.5)}
+.card .n{font:700 12px var(--sans);letter-spacing:.16em;color:var(--gold)}
+.card h3{margin:10px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.step{padding:22px;border-right:1px solid var(--line)}.step:last-child{border:0}
+.step b{display:block;font-size:15px;margin-bottom:4px}.step span{color:var(--muted);font-size:13.5px}
+.step.key{background:linear-gradient(180deg,rgba(251,191,36,.12),transparent)}.step.key b{color:var(--gold)}
+section.block{padding:70px 0 10px}
+h2{font:400 clamp(26px,3.4vw,36px)/1.15 var(--serif);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 30px;max-width:560px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(251,191,36,.5)}
+.card .n{font:700 12px var(--sans);letter-spacing:.16em;color:var(--gold)}
+.card h3{margin:10px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.step{padding:22px;border-right:1px solid var(--line)}.step:last-child{border:0}
+.step b{display:block;font-size:15px;margin-bottom:4px}.step span{color:var(--muted);font-size:13.5px}
+.step.key{background:linear-gradient(180deg,rgba(251,191,36,.12),transparent)}.step.key b{color:var(--gold)}
+footer{padding:50px 0 90px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;right:22px;bottom:22px;height:58px;border-radius:99px;border:0;background:var(--gold);color:#1e3a8a;font-weight:800;padding:0 22px 0 18px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(251,191,36,.35);z-index:40;transition:transform .15s}
+.fab:hover{transform:translateY(-2px)}.fab i{width:26px;height:26px;border-radius:50%;background:#1e3a8a;color:var(--gold);display:grid;place-items:center;font:800 13px var(--serif)}
+.panel{position:fixed;right:22px;bottom:22px;width:410px;height:min(620px,calc(100vh - 44px));background:#0b1a33;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);display:none;flex-direction:column;overflow:hidden;z-index:60}
+.panel.open{display:flex;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ph{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(90deg,#16367a,#1d4ed8)}
+.ph .av{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#1e3a8a;display:grid;place-items:center;font:800 18px var(--serif)}
+.ph b{display:block;line-height:1.2}.ph small{color:#cfe0ff;font-size:11.5px}
+.ph .x{margin-left:auto;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;width:34px;height:34px;font-size:16px}.ph .x:hover{background:rgba(255,255,255,.28)}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{display:flex;max-width:88%}.msg.user{align-self:flex-end}
+.bubble{padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.msg.bot .bubble{background:#13284a;border:1px solid var(--line);border-top-left-radius:5px}
+.msg.user .bubble{background:var(--blue2);border-top-right-radius:5px}
+.err{color:var(--red)}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
+.refs i{font-style:normal;background:rgba(251,191,36,.12);color:var(--gold);border-radius:6px;padding:2px 8px}
+.refs .source-ref{flex-basis:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.refs .source-ref summary{cursor:pointer;color:var(--gold)}
+.refs .source-ref small{display:block;margin-top:5px}
+.refs .source-ref p{margin:7px 0;color:var(--ink)}
+.refs .source-ref a{color:#93c5fd}
+.appr{margin-top:12px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.07);border-radius:12px;padding:12px}
+.appr p{margin:0 0 10px;font-size:13px}.appr div{display:flex;gap:8px}
+.appr button{flex:1;border:0;border-radius:9px;padding:9px;font-weight:700;font-size:13px}
+.appr .ok{background:var(--green);color:#052e1d}.appr .no{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.appr button:disabled{opacity:.5;cursor:default}
+.done{font-size:12px;font-weight:700}.done.ok{color:var(--green)}.done.no{color:var(--red)}
+.dots{display:flex;gap:5px;padding:4px 0}.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{transform:translateY(-5px);background:#fff}}
+.sugs{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 10px}
+.sugs[hidden]{display:none}
+.sugs[hidden]{display:none}
+.comp{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#091428}
+.comp textarea{flex:1;border:1px solid var(--line);background:#0f2140;color:var(--ink);border-radius:13px;padding:11px 13px;font:inherit;resize:none;height:44px;max-height:110px}
+.comp textarea::placeholder{color:#6f84a8}
+.comp button{width:46px;height:44px;border:0;border-radius:13px;background:var(--gold);color:#1e3a8a;font-size:19px;font-weight:800}
+.comp button:disabled{opacity:.45;cursor:default}
+.note{text-align:center;font-size:11px;color:#6f84a8;padding:0 12px 10px}
+@media (max-width: 860px){.hero-grid{grid-template-columns:1fr;padding-top:20px}.stage{order:-1;min-height:300px}.cards,.flow{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.nav nav{display:none}.nav .chip{margin-left:auto}.orb.c{display:none}}
+@media(max-width:520px){.panel{inset:0;width:auto;height:auto;border-radius:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="wrap">
+<header class="nav">
+ <div class="brand"><i>A</i>ATENEA</div>
+ <nav><a href="#capacidades">Capacidades</a><a href="#seguridad">Cómo decide</a></nav>
+ <div class="chip">Planificador: <span id="mode">__PLANNER_MODE__</span></div>
+</header>
+<div class="hero-grid">
+ <div>
+  <div class="eyebrow">Asistente de orientación académica</div>
+  <h1>Una guía que <em>razona</em>, consulta y decide contigo.</h1>
+  <p class="lead">ATENEA busca evidencia, cita sus fuentes y, cuando una acción es sensible, se detiene y espera tu aprobación.</p>
+  <div class="cta-row">
+   <button class="btn primary" id="talk">Hablar con ATENEA</button>
+   <a class="btn ghost" href="#seguridad">Ver cómo funciona</a>
+  </div>
+  <div class="try"><span>Prueba con</span>
+   <button class="sug" data-q="¿Qué certificados puedo solicitar en el SIA si ingresé desde 2021?">Certificados en el SIA</button>
+   <button class="sug" data-q="Calcula el 15% de 2400">Calcular un porcentaje</button>
+   <button class="sug" data-q="Redacta un correo a atencionalciudadano@ucaldas.edu.co con el asunto: Consulta sobre certificados">Escribir a Atención Ciudadana</button>
+  </div>
+ </div>
+ <div class="stage">
+  <button class="mascot" id="mascot" aria-label="Abrir el chat con ATENEA">
+   <svg viewBox="0 0 200 200" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7db3ff"/><stop offset="1" stop-color="#1f4c9c"/></linearGradient></defs>
+    <path d="M38 64 L58 20 L90 52Z M162 64 L142 20 L110 52Z" fill="#2f66c4"/>
+    <rect x="22" y="38" width="156" height="144" rx="64" fill="url(#g1)"/>
+    <ellipse cx="100" cy="150" rx="46" ry="29" fill="#fff" opacity=".16"/>
+    <path d="M78 140q7 7 14 0M100 152q7 7 14 0M86 164q7 7 14 0M112 140q7 7 14 0" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g class="eyes"><circle cx="68" cy="88" r="31" fill="#fff"/><circle cx="132" cy="88" r="31" fill="#fff"/>
+     <g class="pupils"><circle cx="68" cy="88" r="13" fill="#10294d"/><circle cx="73" cy="83" r="4.5" fill="#fff"/><circle cx="132" cy="88" r="13" fill="#10294d"/><circle cx="137" cy="83" r="4.5" fill="#fff"/></g></g>
+    <path d="M91 110h18l-9 17z" fill="#fbbf24"/>
+    <path d="M30 118q-16 26 6 50M170 118q16 26-6 50" stroke="#2457b0" stroke-width="9" fill="none" stroke-linecap="round"/>
+   </svg>
+  </button>
+  <div class="orb a"><b>●</b> Cita sus fuentes</div>
+  <div class="orb b"><b>●</b> Pide tu aprobación</div>
+  <div class="orb c"><b>●</b> Cálculo seguro</div>
+ </div>
+</div>
+</div>
+
+<main class="wrap">
+<section class="block" id="capacidades">
+ <h2>Tres cosas que hace bien</h2>
+ <p class="sub">Cada capacidad tiene un control: evidencia que se puede verificar, herramientas acotadas y decisiones humanas.</p>
+ <div class="cards">
+  <div class="card"><div class="n">01</div><h3>Consulta</h3><p>Busca en la base académica y responde citando de dónde sale cada dato. Si no encuentra respaldo, lo dice.</p></div>
+  <div class="card"><div class="n">02</div><h3>Cálculo</h3><p>Resuelve operaciones básicas con un evaluador restringido que rechaza cualquier código ajeno a la aritmética.</p></div>
+  <div class="card"><div class="n">03</div><h3>Acción</h3><p>Prepara borradores de correo, pero no los crea hasta que tú aceptes o rechaces la solicitud.</p></div>
+ </div>
+</section>
+<section class="block" id="seguridad">
+ <h2>Cómo decide ATENEA</h2>
+ <p class="sub">Un flujo corto y auditable, de la pregunta a la respuesta.</p>
+ <div class="flow">
+  <div class="step"><b>1 · Entiende</b><span>Interpreta la solicitud y elige una herramienta.</span></div>
+  <div class="step"><b>2 · Consulta</b><span>Recupera fragmentos y los usa como evidencia.</span></div>
+  <div class="step"><b>3 · Responde</b><span>Cita fuentes o se abstiene si no hay respaldo.</span></div>
+  <div class="step key"><b>4 · Pide aprobación</b><span>Las acciones sensibles esperan tu decisión.</span></div>
+ </div>
+</section>
+<footer><span>ATENEA · Misión final · Demo Day</span><span>Las herramientas son simuladas y las solicitudes no se registran.</span></footer>
+</main>
+
+<button class="fab" id="fab" aria-label="Abrir el chat"><i>A</i>Preguntar</button>
+
+<aside class="panel" id="panel" role="dialog" aria-label="Chat con ATENEA">
+ <div class="ph"><div class="av">A</div><div><b>ATENEA</b><small>Orientación académica</small></div><button class="x" id="close" aria-label="Cerrar">✕</button></div>
+ <div class="log" id="log" aria-live="polite"></div>
+ <div class="sugs" id="sugs"></div>
+ <form class="comp" id="form">
+  <textarea id="q" rows="1" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta"></textarea>
+  <button id="send" type="submit" aria-label="Enviar">➤</button>
+ </form>
+ <div class="note">Enter envía · Shift+Enter agrega una línea · Esc cierra</div>
+</aside>
+
+<script>
+const $ = s => document.querySelector(s);
+const log = $("#log"), q = $("#q"), send = $("#send"), panel = $("#panel"), fab = $("#fab"), mascot = $("#mascot"), sugs = $("#sugs");
+let busy = false, greeted = false;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if ($("#mode").textContent.trim().startsWith("__PLANNER")) $("#mode").textContent = "Modo demo";
+
+function msg(role, html) {
+  const row = document.createElement("div");
+  row.className = "msg " + role;
+  const b = document.createElement("div");
+  b.className = "bubble";
+  b.innerHTML = html;
+  row.append(b);
+  log.append(row);
+  log.scrollTop = log.scrollHeight;
+  return row;
+}
+const typing = () => msg("bot", '<div class="dots"><i></i><i></i><i></i></div>');
+function refs(list, sources) {
+  if (!Array.isArray(list) || !list.length) return "";
+  const byId = new Map((Array.isArray(sources) ? sources : []).map(source => [source.id, source]));
+  const items = list.map(reference => {
+    const id = typeof reference === "object"
+      ? (reference.id || reference.title || JSON.stringify(reference))
+      : String(reference);
+    const source = byId.get(id);
+    if (!source) return "<i>" + esc(id) + "</i>";
+    const metadata = [source.source, source.verified_at ? "Revisión declarada: " + source.verified_at : ""]
+      .filter(Boolean)
+      .join(" · ");
+    const excerpt = source.excerpt ? "<p>" + esc(source.excerpt) + "</p>" : "";
+    const url = typeof source.source_url === "string" && /^https?:\/\//i.test(source.source_url)
+      ? '<a href="' + esc(source.source_url) + '" target="_blank" rel="noopener noreferrer">Abrir fuente oficial</a>'
+      : "";
+    return '<details class="source-ref"><summary>' + esc(source.title || id) + " (" + esc(id) + ")</summary>" +
+      "<small>" + esc(metadata) + "</small>" + excerpt + url + "</details>";
+  }).join("");
+  return '<div class="refs">Fuentes ' + items + "</div>";
+}
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "Error " + r.status);
+  return d;
+}
+function setBusy(v) {
+  busy = v;
+  send.disabled = v;
+  mascot.classList.toggle("thinking", v);
+}
+function approval(threadId, bubble) {
+  const box = document.createElement("div");
+  box.className = "appr";
+  box.innerHTML = "<p><b>Esta acción necesita tu aprobación.</b> No se ejecutará hasta que decidas.</p><div><button class='ok'>Aprobar</button><button class='no'>Denegar</button></div>";
+  const [ok, no] = box.querySelectorAll("button");
+  const decide = async approved => {
+    ok.disabled = no.disabled = true;
+    setBusy(true);
+    const t = typing();
+    try {
+      const d = await post("/api/resume", {thread_id: threadId, approved});
+      t.remove();
+      box.innerHTML = '<div class="done ' + (approved ? "ok" : "no") + '">' + (approved ? "✓ Aprobada" : "✕ Denegada") + "</div>";
+      reply(d);
+    } catch (e) {
+      t.remove();
+      ok.disabled = no.disabled = false;
+      msg("bot", '<span class="err">' + esc(e.message) + "</span>");
+    }
+    setBusy(false);
+  };
+  ok.onclick = () => decide(true);
+  no.onclick = () => decide(false);
+  bubble.append(box);
+}
+function reply(d) {
+  const row = msg("bot", esc(d.answer || "Sin respuesta.").replace(/\n/g, "<br>") + refs(d.references, d.sources));
+  if (d.pending_approval) approval(d.thread_id, row.firstChild);
+  log.scrollTop = log.scrollHeight;
+}
+async function ask(text) {
+  text = text.trim();
+  if (busy || !text) return;
+  openChat();
+  sugs.hidden = true;
+  msg("user", esc(text));
+  q.value = "";
+  setBusy(true);
+  const t = typing();
+  try {
+    reply(await post("/api/start", {question: text}));
+  } catch (e) {
+    msg("bot", '<span class="err">' + esc(e.message || "No fue posible conectar con el agente.") + "</span>");
+  }
+  t.remove();
+  setBusy(false);
+  q.focus();
+}
+function openChat() {
+  panel.classList.add("open");
+  fab.style.display = "none";
+  if (!greeted) {
+    greeted = true;
+    msg("bot", "Hola, soy ATENEA. Puedo consultar información académica, hacer cálculos y preparar solicitudes. ¿En qué te ayudo?");
+    document.querySelectorAll(".try .sug").forEach(b => {
+      const c = b.cloneNode(true);
+      c.onclick = () => ask(c.dataset.q);
+      sugs.append(c);
+    });
+  }
+  q.focus();
+}
+function closeChat() { panel.classList.remove("open"); fab.style.display = ""; }
+
+$("#talk").onclick = openChat;
+fab.onclick = openChat;
+mascot.onclick = openChat;
+$("#close").onclick = closeChat;
+document.querySelectorAll(".try .sug").forEach(b => b.onclick = () => ask(b.dataset.q));
+$("#form").addEventListener("submit", e => { e.preventDefault(); ask(q.value); });
+q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q.value); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeChat(); });
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.addEventListener("mousemove", e => {
+    const r = mascot.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220) * 7;
+    mascot.style.setProperty("--px", (dx / d * k).toFixed(1) + "px");
+    mascot.style.setProperty("--py", (dy / d * k).toFixed(1) + "px");
+  });
+}
+</script>
+</body>
+</html>

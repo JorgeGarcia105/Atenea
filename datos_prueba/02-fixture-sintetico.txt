@@ -1,0 +1,4 @@
+DOCUMENTO SINTÉTICO PARA PRUEBAS - NO ES INFORMACIÓN INSTITUCIONAL
+
+En el Centro de Pruebas Atenea (entidad ficticia), el código de demostración LUCERO-42 identifica la ventanilla de ejemplo.
+Este dato fue inventado únicamente para comprobar carga y recuperación; no lo uses como información real.

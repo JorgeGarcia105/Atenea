@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATENEA / Generador</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#ffffff;--line:#e2e8f0;--text:#1e293b;--muted:#64748b;--blue:#2563eb;--blue-soft:#eff6ff;--green:#16a34a;--green-soft:#f0fdf4;--amber:#b45309;--amber-soft:#fffbeb;--red:#dc2626;--red-soft:#fef2f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:12px;padding:0 22px;height:60px;background:linear-gradient(90deg,#1e3a8a,#2563eb);color:#fff}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:19px}
+.brand-name{font-weight:800;letter-spacing:.06em;font-size:17px}
+.brand-sub{color:rgba(255,255,255,.8);font-size:12px}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:12px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.layout{flex:1;display:grid;grid-template-columns:300px minmax(0,1fr);min-height:0}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 18px;overflow-y:auto}
+.side-title{color:#64748b;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:20px 0 10px}
+.side-item{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:#334155;margin-bottom:8px}
+.side-note{margin-top:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#92400e;line-height:1.55}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:linear-gradient(180deg,#f8fafc, var(--bg));min-height:0}
+.chat{flex:1;overflow-y:auto;padding:28px 26px 10px}
+.chat-inner{max-width:820px;margin:0 auto}
+.msg{max-width:100%;margin-bottom:14px;display:flex;gap:11px}
+.msg.user{flex-direction:row-reverse}
+.bubble{max-width:100%;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.msg.user .bubble{background:#2563eb;border-color:#2563eb;color:#fff}
+.bubble .who{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin-bottom:5px;font-weight:700}
+.msg.user .bubble .who{color:rgba(255,255,255,.85)}
+.bubble.answer{margin-top:8px;white-space:pre-wrap;line-height:1.55}
+.refs{margin-top:8px;font-size:12.5px;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;padding:8px 10px;border-radius:10px}
+.composer{max-width:820px;width:100%;margin:0 auto 14px;display:flex;gap:10px;align-items:flex-end;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.composer textarea{flex:1;background:none;border:0;outline:0;color:var(--text);resize:none;font:inherit;min-height:24px;max-height:140px;background:transparent}
+.composer textarea::placeholder{color:#94a3b8}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:#2563eb;color:#fff;font-size:14px}
+.btn:disabled{opacity:.6;cursor:default}
+.hint{max-width:820px;width:100%;margin:-6px auto 16px;color:#64748b;font-size:12.5px;text-align:center}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topbar">
+<div class="brand"><div class="logo">A</div><div><div class="brand-name">ATENEA</div><div class="brand-sub">Asistente de orientacion academica</div></div></div>
+<div class="status"><span class="pulse"></span> En linea</div>
+</div>
+<div class="layout">
+<div class="sidebar">
+<div class="side-title">Que puedes hacer</div>
+<div class="side-item">Consultar informacion academica con fuentes</div>
+<div class="side-item">Calcular operaciones basicas</div>
+<div class="side-item">Estimar fechas de entrega</div>
+<div class="side-item">Preparar borradores con aprobacion humana</div>
+<div class="side-title">Nota</div>
+<div class="side-note">Esto es una demo. No se envian correos ni se usan datos reales.</div>
+</div>
+<div class="main">
+<div class="chat"><div class="chat-inner" id="chat"></div></div>
+<form class="composer" id="composer">
+<textarea id="q" placeholder="Escribe tu pregunta o solicitud..."></textarea>
+<button class="btn" id="go" type="button">Generar</button>
+</form>
+<div class="hint">ATENEA genera respuestas a partir de informacion, herramientas y controles de seguridad.</div>
+</div>
+</div>
+</div>
+<script>
+const BASE = "http://127.0.0.1:8765";
+const chat = document.getElementById("chat");
+const q = document.getElementById("q");
+const go = document.getElementById("go");
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function addMsg(role, html){
+  const d = document.createElement("div");
+  d.className = "msg " + role;
+  d.innerHTML = '<div class="bubble"><div class="who">' + (role === "user" ? "Tu" : "ATENEA") + '</div>' + html + "</div>";
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+async function generar(){
+  const text = q.value.trim();
+  if(!text) return;
+  addMsg("user", esc(text));
+  q.value = "";
+  const typing = addMsg("assistant", '<div class="bubble answer"><div class="who">ATENEA</div> Generando respuesta...</div>');
+  go.disabled = true;
+  try{
+    const r = await fetch(BASE + "/run", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: text})});
+    const data = await r.json();
+    typing.innerHTML = '<div class="bubble answer"><div class="who">ATENEA</div>' + esc(data.answer || "Sin respuesta.") + (data.references && data.references.length ? '<div class="refs">Fuentes: ' + data.references.join(", ") + "</div>" : "") + "</div>";
+  }catch(e){
+    typing.innerHTML = '<div class="bubble answer"><div class="who">ATENEA</div><div class="refs">No fue posible conectar con el agente en este momento.</div></div>';
+  }
+  go.disabled = false;
+}
+go.addEventListener("click", generar);
+q.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); generar(); } });
+addMsg("assistant", '<div class="bubble answer"><div class="who">ATENEA</div>Un saludo. Puedo ayudarte a consultar informacion academica, hacer calculos y preparar solicitudes. En que te ayudo?</div>');
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+ATENEA M08 - paquete reproducible de resultados
+
+Participante: Jorge Iván García Torres
+Evaluación: 16/17 casos (94.1%). Planificador: RulePlanner.
+
+Archivos:
+- evaluacion_ATENEA_M08.csv: resultados por caso.
+- evaluacion_ATENEA_M08.json: resultados, referencias y trazas.
+- fuentes_ATENEA_M08.csv: inventario y estado de indexación.
+- resumen_ATENEA_M08.png: gráfico de la batería interna.
+
+La batería es demostrativa y no representa un benchmark de producción. Las fechas y tarifas institucionales solo aplican al alcance y período indicados en sus fuentes.

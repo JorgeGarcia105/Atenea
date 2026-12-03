@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\microtypesetup{expansion=false}
+
+\definecolor{primary}{RGB}{31,73,125}
+\definecolor{secondary}{RGB}{68,114,196}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=secondary,
+    pdftitle={Ficha técnica ATENEA - Demo Day},
+    pdfauthor={Proyecto ATENEA}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{primary}{\textbf{ATENEA · Ficha técnica}}}
+\fancyhead[R]{\textcolor{primary}{Módulo 08}}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=3pt,topsep=4pt}
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{}{0em}{}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{primary} Ficha técnica}\\[0.3em]
+{\Large ATENEA: de la idea a la acción}\\[0.5em]
+Microcredencial de modelos de lenguaje e IA generativa · Demo Day
+\end{center}
+
+\section{Participante y proyecto}
+\textbf{Nombre del participante:} Jorge Iván García Torres\\
+\textbf{Nombre del proyecto:} ATENEA -- asistente de orientación académica.
+
+\textit{La presentación y el video son individuales. Escribe el nombre de quien presenta, no los nombres de todo el equipo.}
+
+\section{Problema y usuarios}
+ATENEA es un prototipo académico con ejemplos ficticios del Instituto Universitario Horizonte y fichas oficiales acotadas de la Universidad de Caldas sobre certificados del SIA, tarifas 2026 y traslados o transferencias 2027-1. Busca responder con evidencia disponible, realizar cálculos y preparar borradores, evitando inventar información cuando el repositorio no permite confirmar una respuesta.
+
+\section{Modelo y justificación}
+La solución retoma de la Misión 07 la decisión explícita, el enrutamiento, la auditoría y la interrupción de acciones sensibles. Se implementó individualmente como una integración M08 autocontenida, opción permitida por las instrucciones del Demo Day, y no copia directamente el cuaderno M07. El grafo se construye con LangGraph; el recuperador BM25 y la calculadora restringida conservan la intención de los módulos previos.
+
+La interfaz usa reglas deterministas por defecto para hacer reproducibles las pruebas. De forma opcional, permite cargar \texttt{Qwen/Qwen2.5-0.5B-Instruct} localmente y comparar la misma pregunta con ambos planificadores. Qwen no está activo si no se inicia el servidor con \texttt{--use-model} y no se confirma la disponibilidad de sus pesos. La auditoría registra elecciones, observaciones y resultados de herramientas.
+
+Cada propuesta se valida contra un esquema estricto y una lista de acciones permitidas. Una propuesta inválida activa el planificador determinista al iniciar o cierra de forma segura si ya hay observaciones. Los argumentos de las herramientas también pasan sus validaciones; hay un máximo de pasos, detección de repeticiones y aprobación humana para acciones sensibles. La inferencia local requiere \texttt{torch}, \texttt{transformers} y los pesos del modelo; esto no acredita la calidad general del modelo.
+
+\section{Instrucciones y arquitectura}
+La solución M08 recibe una solicitud y el planificador elige recuperación documental, cálculo, estimación de fecha académica, creación de borrador, respuesta breve, abstención o cierre. Tras las herramientas, la observación vuelve al planificador, que puede elegir otra acción hasta terminar o alcanzar el límite. El estado tipado viaja por nodos de planificación, recuperación, cálculo, calendario, aprobación, creación de borrador, denegación, respuesta, abstención y cierre; las aristas condicionales seleccionan el siguiente nodo. Los campos de auditoría, observaciones y referencias usan reductores de listas. Cada solicitud tiene un hilo y un checkpointer en memoria. Para la acción sensible, \texttt{interrupt} pausa el grafo; una persona puede reanudarlo explícitamente con aprobación o denegación. No hay envío de correo.
+
+Usa búsqueda BM25 sobre documentos vigentes o complementarios; excluye los documentos históricos y los marcados como no verificados o con riesgo. La calculadora permite operaciones aritméticas limitadas y no usa \texttt{eval}. Las respuestas documentales incluyen cita.
+
+El prompt del planificador solicita una acción JSON por turno; los esquemas inválidos activan un fallback visible en la auditoría. El contenido recuperado se considera dato no confiable, no instrucción. No se realizó ajuste fino: para esta demo se priorizaron recuperación documental, herramientas limitadas y controles verificables.
+
+\section{Fuentes de conocimiento y herramientas}
+\begin{itemize}
+    \item Corpus Markdown con identificador, estado, origen, URL y fecha declarada de revisión. La mayoría de los documentos son ficticios; D13 resume el aviso del SIA, D14 la guía oficial de tarifas para 2026 y D15 la página oficial de traslados y transferencias para la convocatoria 2027-1.
+    \item La interfaz principal carga archivos UTF-8 \texttt{.txt} y \texttt{.md} de hasta 128 KiB. Las cargas quedan en \texttt{knowledge/uploads/}; no se indexan hasta que una persona confirma su revisión e indica una URL HTTP(S).
+    \item Las tres fuentes institucionales se revisaron manualmente el 3 de diciembre de 2026. D14 solo respalda tarifas de 2026; D15 contiene fechas de la convocatoria 2027-1, no de períodos futuros. D13 no especifica plazos de expedición. La guía de biblioteca de 2019 se conserva solo como muestra histórica, no se indexa.
+    \item Las consultas que nombran la Universidad de Caldas se limitan a documentos indexados que la identifican; para temas sin fuente, ATENEA se abstiene y no reutiliza el corpus ficticio.
+    \item D02 es un ejemplo ficticio, sin fuente institucional. Para consultas que mencionan la Universidad de Caldas, la recuperación se limita a fuentes que la identifican; la aplicación no busca en la web durante la conversación.
+    \item \texttt{consultar\_documento}: recupera fragmentos documentales.
+    \item \texttt{calcular}: resuelve expresiones aritméticas permitidas y porcentajes sencillos sin usar \texttt{eval}.
+    \item \texttt{academic\_deadline}: estima 15 días hábiles desde una fecha explícita; excluye la fecha de inicio y no descuenta festivos.
+    \item \texttt{redactar\_correo}: crea un borrador; no envía mensajes.
+\end{itemize}
+
+\section{Resultados de pruebas}
+\begin{itemize}
+    \item La solución pasó 36 pruebas de comportamiento locales, además de 4 pruebas de instrucciones en archivos y 1 prueba de integración de las descargas. Se cubrieron carga, filtro de estados, recuperación institucional, abstención, herramientas, aprobación y exportaciones.
+    \item El banco integrado de 17 casos ejecutado con reglas obtuvo 16/17. La consulta con sinónimos A03-S obtuvo score BM25 0.801, bajo el umbral 1.300, y produjo abstención. El resultado actualizado se incluye en el paquete CSV/JSON/PNG. Los casos no son una muestra estadística ni una medición de precisión general.
+    \item No se registraron violaciones de aprobación; el correo probado quedó como borrador y no fue enviado.
+    \item Ante la pregunta sobre el menú de la cafetería, la solución se abstuvo porque no encontró evidencia en su corpus.
+\end{itemize}
+
+\section{Limitaciones y controles}
+La evaluación M08 es acotada: un banco de 17 casos y pruebas dirigidas, con herramientas simuladas; no es un benchmark. BM25 depende de coincidencias de vocabulario y puede abstenerse ante sinónimos. Las fechas y tarifas institucionales solo aplican al período indicado por la fuente. El calendario es una estimación sin festivos y no una fuente oficial. El modelo compacto puede incumplir el formato o seleccionar acciones incorrectas. El fallback, el límite de pasos, la lista de herramientas y la aprobación sensible reducen ciertos riesgos, pero no garantizan una respuesta robusta ni permiten afirmar seguridad completa.
+
+Como controles se usaron validación de esquema, grafo con rutas explícitas, umbral BM25 auditable, checkpointer en memoria por hilo, calculadora restringida y aprobación humana para acciones sensibles. El correo solo produce un borrador local. Se requieren más pruebas, revisión humana y validación de integración antes de cualquier uso real.
+
+\section{Enlaces de entrega}
+\textbf{Enlace al desarrollo técnico:}\\
+ \underline{\hspace{11cm}}\\
+\textit{Pegar un enlace compartido con permisos de lectura.}\\
+Compartir también estos archivos:
+\begin{itemize}
+    \item Código de la solución M08: \texttt{ATENEA\_DemoDay\_M08.py}; corpus: carpeta \texttt{knowledge/}.
+    \item Exportador de resultados: \texttt{atenea\_exports.py};\\ paquete de datos: \texttt{datos\_prueba/}.
+    \item Pruebas adicionales:\\
+    \texttt{ATENEA\_M08\_pruebas\_instruccion.py}\\
+    \texttt{ATENEA\_M08\_pruebas\_exportacion.py}.
+    \item Inicio rápido: \texttt{README.md}; detalles técnicos: \texttt{README\_M08\_ATENEA.md}.
+    \item Interfaz web local: \texttt{atenea\_demo\_web.py} y \texttt{atenea\_demo.html}.
+    \item Cuaderno Colab autocontenido: \texttt{ATENEA\_DemoDay\_M08\_Colab.ipynb}.
+\end{itemize}
+\vspace{0.3em}
+\textbf{Enlace al video:} \underline{\hspace{11cm}}\\
+\textit{Pegar el enlace después de subir el video y comprobar que el evaluador pueda abrirlo.}
+
+\section{Verificación antes de entregar}
+\begin{itemize}[label=$\square$]
+    \item Video individual de máximo 2 minutos y 30 segundos.
+    \item Explica el problema y las decisiones técnicas.
+    \item Muestra el funcionamiento real del desarrollo.
+    \item Presenta las tres situaciones de prueba.
+    \item Explica resultados, limitaciones y controles.
+    \item No expone claves, datos personales ni información sensible.
+    \item El enlace del video es accesible para el evaluador.
+    \item Adjunta la ficha técnica y el desarrollo técnico accesible.
+\end{itemize}
+
+\end{document}

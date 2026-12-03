@@ -1,0 +1,101 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\microtypesetup{expansion=false}
+
+\definecolor{primary}{RGB}{31,73,125}
+\definecolor{secondary}{RGB}{68,114,196}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=secondary,
+    pdftitle={Guion Demo Day ATENEA},
+    pdfauthor={Proyecto ATENEA}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{primary}{\textbf{ATENEA Demo Day}}}
+\fancyhead[R]{\textcolor{primary}{Módulo 08}}
+
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=3pt,topsep=4pt}
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{}{0em}{}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{primary} Guion del Demo Day}\\[0.3em]
+{\Large ATENEA: de la idea a la acción}\\[0.7em]
+Video individual de máximo 150 segundos
+\end{center}
+
+\section*{Antes de grabar}
+Participante: \textbf{Jorge Iván García Torres}. Desde la carpeta de entrega, inicia la interfaz local:
+\begin{center}
+\verb|python .\atenea_demo_web.py|
+\end{center}
+Abre \url{http://127.0.0.1:8765} y selecciona el planificador de reglas para obtener resultados reproducibles. Qwen es opcional; no se necesita para esta demostración.
+
+\textbf{Importante:} D02 es un ejemplo ficticio del Instituto Universitario Horizonte, no una fuente de la Universidad de Caldas. ATENEA responde desde documentos locales; la búsqueda web se usa para investigar y verificar fuentes antes de incorporarlas manualmente. Para la prueba oficial, usa D13 y muestra el enlace de origen.
+
+\section*{Guion y cronometraje}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}X}
+\toprule
+\textbf{Tiempo} & \textbf{Texto y acción en pantalla}\\
+\midrule
+0:00--0:10 & \textbf{Decir:} ``Soy Jorge Iván García Torres y presento ATENEA, un prototipo de orientación académica basado en inteligencia artificial.''\\
+\midrule
+0:10--0:30 & \textbf{Decir:} ``ATENEA busca ayudar a estudiantes a consultar información académica y realizar tareas sencillas. El reto no es solo responder: también debe citar la evidencia, reconocer cuando no sabe y dejar las acciones sensibles bajo control humano.''\\
+\midrule
+0:30--0:55 & \textbf{Decir:} ``M08 retoma el grafo de auditoría de la Misión 07 y lo integra con búsqueda BM25 y herramientas acotadas. En modo modelo, Qwen elige una acción por turno; LangGraph registra resultados y limita los pasos. La grabación usa reglas reproducibles; no se envían correos.''\\
+\midrule
+0:55--1:17 & \textbf{Prueba 1 · Comprender y responder (22 s):} preguntar ``¿Qué certificados puedo solicitar en el SIA si ingresé desde 2021?''. Mostrar la respuesta, D13 y su enlace oficial. Decir: ``La respuesta está limitada a lo que afirma esta fuente institucional.''\\
+\midrule
+1:17--1:39 & \textbf{Prueba 2 · Pasar a la acción (22 s):} escribir ``Calcula el 15\% de 2400''. Mostrar el resultado 360 y la traza de la calculadora. Decir: ``El agente deriva una operación a una herramienta restringida.''\\
+\midrule
+1:39--2:00 & \textbf{Prueba 3 · Reconocer límites (21 s):} preguntar ``¿Cuáles son los requisitos para graduarme?''. Mostrar la abstención. Decir: ``No hay una fuente vigente en este corpus para confirmar requisitos de grado; por eso ATENEA no los inventa.''\\
+\midrule
+2:00--2:20 & \textbf{Decir:} ``Con reglas, la batería obtuvo 16 de 17. El caso de sinónimos quedó bajo el umbral BM25 y produjo abstención. El corpus local es limitado y la web no se consulta durante la conversación.''\\
+\midrule
+2:20--2:30 & \textbf{Decir:} ``Aprendí que una solución con IA debe demostrar lo que puede hacer y también reconocer cuándo debe detenerse.''\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{Notas de precision}
+\begin{itemize}
+    \item La grabacion usa el planificador de reglas reproducible. Qwen es opcional; al usarlo, el grafo valida acciones estructuradas y registra el fallback si el JSON es invalido.
+    \item La batería de 17 casos no es una muestra estadística. El fallo conocido de sinónimos queda visible en el paquete de evaluación exportado.
+    \item El borrador de correo no se envia. Todas las herramientas del demo son locales y simuladas.
+    \item No presentar las herramientas como conectadas a servicios reales.
+    \item Hablar con cronometraje y dejar visible cada resultado al menos unos segundos. No mostrar credenciales, datos personales ni informacion sensible.
+\end{itemize}
+
+\section*{Materiales M08}
+\begin{itemize}
+    \item Solucion tecnica: \texttt{ATENEA\_DemoDay\_M08.py}.
+    \item Inicio rapido: \texttt{README.md}; detalles tecnicos: \texttt{README\_M08\_ATENEA.md}.
+    \item Interfaz local de demostración: \texttt{atenea\_demo\_web.py} y \texttt{atenea\_demo.html}.
+    \item Paquete de archivos de prueba: \texttt{datos\_prueba/}; descargas CSV/JSON/PNG/ZIP desde Base documental.
+    \item Cuaderno Colab autocontenido: \texttt{ATENEA\_DemoDay\_M08\_Colab.ipynb}.
+    \item Ficha tecnica: \texttt{Ficha\_Tecnica\_ATENEA\_M08.pdf}.
+\end{itemize}
+
+\end{document}

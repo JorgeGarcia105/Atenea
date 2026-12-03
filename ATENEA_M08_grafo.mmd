@@ -1,0 +1,40 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	planificar(planificar)
+	recuperar(recuperar)
+	calcular(calcular)
+	calendario(calendario)
+	aprobar(aprobar)
+	crear_borrador(crear_borrador)
+	denegar(denegar)
+	responder(responder)
+	abstener(abstener)
+	terminar(terminar)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> planificar;
+	aprobar -.-> crear_borrador;
+	aprobar -.-> denegar;
+	calcular --> planificar;
+	calendario --> planificar;
+	planificar -.-> abstener;
+	planificar -.-> aprobar;
+	planificar -.-> calcular;
+	planificar -.-> calendario;
+	planificar -.-> recuperar;
+	planificar -.-> responder;
+	planificar -.-> terminar;
+	recuperar --> planificar;
+	abstener --> __end__;
+	crear_borrador --> __end__;
+	denegar --> __end__;
+	responder --> __end__;
+	terminar --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

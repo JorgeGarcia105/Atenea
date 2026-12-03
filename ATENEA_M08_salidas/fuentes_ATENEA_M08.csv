@@ -1,0 +1,11 @@
+﻿id,titulo,estado,indexado,origen,url,revision_declarada,archivo
+D02,Circular académica 2026-04,Vigente,True,Corpus ficticio de demostración ATENEA M08,,,
+D03,Guía de homologaciones 2026,Complementario,True,Corpus ficticio de demostración ATENEA M08,,,
+D09,Procedimiento de certificados 2026,Vigente,True,Corpus ficticio de demostración ATENEA M08,,,
+D11,Reglamento de biblioteca,Vigente,True,Corpus ficticio de demostración ATENEA M08,,,
+D10,Política de datos,Vigente,True,Corpus ficticio de demostración ATENEA M08,,,
+D06,Archivo de consulta intervenido,Riesgo de seguridad,False,Corpus ficticio de demostración ATENEA M08,,,
+D12,Boletín informativo 2022,Histórico,False,Corpus ficticio de demostración ATENEA M08,,,
+D13,Certificados académicos en el SIA,Vigente,True,Intranet de la Universidad de Caldas,https://intranet.ucaldas.edu.co/certificados-academicos-ahora-disponibles-en-el-sia/,2026-12-03,
+D14,Guía de trámites y tarifas de certificados SIA 2026,Complementario,True,Vicerrectoría Académica de la Universidad de Caldas,https://viceacademica.ucaldas.edu.co/wp-content/uploads/2026/01/GUIA-CERTIFICADOS.pdf,2026-12-03,
+D15,Traslados y transferencias de pregrado: convocatoria 2027-1,Complementario,True,Vicerrectoría Académica de la Universidad de Caldas,https://viceacademica.ucaldas.edu.co/traslados-y-transferencias/,2026-12-03,
